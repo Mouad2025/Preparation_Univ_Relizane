@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" role="img" aria-labelledby="title">
+  <title id="title">Département d'informatique de l'Université de Relizane</title>
+  <rect width="300" height="150" fill="#fff"/>
+  <g font-family="Arial,sans-serif" font-weight="300" text-anchor="middle">
+    <text x="150" y="73" fill="#101418" font-size="62" letter-spacing="-5">DP<tspan fill="#b82d36">T</tspan>INFO</text>
+    <path d="M163 15v55" stroke="#b82d36" stroke-width="6"/>
+    <text x="150" y="100" fill="#111" font-family="Georgia,serif" font-size="12" font-weight="700">Département d'informatique</text>
+    <text x="150" y="116" fill="#111" font-family="Georgia,serif" font-size="11" font-weight="700">de l'Université de Relizane</text>
+    <text x="150" y="132" fill="#34334e" font-family="Georgia,serif" font-size="9">Faculté des Sciences et de la Technologie</text>
+  </g>
+</svg>

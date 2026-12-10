@@ -1,0 +1,348 @@
+const languageNames = { en: 'English', fr: 'Français', ar: 'العربية' };
+const languageLocales = { en: 'en-US', fr: 'fr-FR', ar: 'ar-DZ' };
+const translations = {
+  'Université de Relizane': { en: 'Relizane University', fr: 'Université de Relizane', ar: 'جامعة غليزان' },
+  'Préparation aux examens et concours': { en: 'Exam and competition preparation', fr: 'Préparation aux examens et concours', ar: 'التحضير للامتحانات والمسابقات' },
+  'Portail de préparation': { en: 'Preparation portal', fr: 'Portail de préparation', ar: 'بوابة التحضير' },
+  "Département d'informatique": { en: 'Department of Computer Science', fr: "Département d'informatique", ar: 'قسم الإعلام الآلي' },
+  'Faculté des sciences et technologies': { en: 'Faculty of Science and Technology', fr: 'Faculté des sciences et technologies', ar: 'كلية العلوم والتكنولوجيا' },
+  "Département d'informatique · Faculté des sciences et technologies": { en: 'Department of Computer Science · Faculty of Science and Technology', fr: "Département d'informatique · Faculté des sciences et technologies", ar: 'قسم الإعلام الآلي · كلية العلوم والتكنولوجيا' },
+  'Retour au site visiteurs': { en: 'Back to visitor site', fr: 'Retour au site visiteurs', ar: 'العودة إلى موقع الزوار' },
+  '← Espace visiteurs': { en: '← Visitor area', fr: '← Espace visiteurs', ar: '← فضاء الزوار' },
+  'Accueil, Université de Relizane': { en: 'Home, Relizane University', fr: 'Accueil, Université de Relizane', ar: 'الرئيسية، جامعة غليزان' },
+  'Département d’informatique · Faculté des sciences et technologies': { en: 'Department of Computer Science · Faculty of Science and Technology', fr: 'Département d’informatique · Faculté des sciences et technologies', ar: 'قسم الإعلام الآلي · كلية العلوم والتكنولوجيا' },
+  'Menu': { en: 'Menu', fr: 'Menu', ar: 'القائمة' },
+  'Select language': { en: 'Select language', fr: 'Choisir la langue', ar: 'اختر اللغة' },
+  'Navigation principale': { en: 'Main navigation', fr: 'Navigation principale', ar: 'التنقل الرئيسي' },
+  'Aller au contenu': { en: 'Skip to content', fr: 'Aller au contenu', ar: 'انتقل إلى المحتوى' },
+  'Language': { en: 'Language', fr: 'Langue', ar: 'اللغة' },
+  "Département d'informatique et Faculté des sciences et technologies": { en: 'Department of Computer Science and Faculty of Science and Technology', fr: "Département d'informatique et Faculté des sciences et technologies", ar: 'قسم الإعلام الآلي وكلية العلوم والتكنولوجيا' },
+  "Département d'informatique de l'Université de Relizane": { en: 'Department of Computer Science at Relizane University', fr: "Département d'informatique de l'Université de Relizane", ar: 'قسم الإعلام الآلي بجامعة غليزان' },
+  'Département d’informatique': { en: 'Department of Computer Science', fr: 'Département d’informatique', ar: 'قسم الإعلام الآلي' },
+  'Faculté des sciences et technologies': { en: 'Faculty of Science and Technology', fr: 'Faculté des sciences et technologies', ar: 'كلية العلوم والتكنولوجيا' },
+  'Accueil': { en: 'Home', fr: 'Accueil', ar: 'الرئيسية' },
+  'Matières': { en: 'Courses', fr: 'Matières', ar: 'المواد' },
+  'Annales': { en: 'Past papers', fr: 'Annales', ar: 'الامتحانات السابقة' },
+  'Vidéos': { en: 'Videos', fr: 'Vidéos', ar: 'الفيديوهات' },
+  "Accès réservé": { en: 'Admin access', fr: 'Accès réservé', ar: 'دخول الإدارة' },
+  "Département d'informatique · Faculté des sciences et technologies": { en: 'Department of Computer Science · Faculty of Science and Technology', fr: "Département d'informatique · Faculté des sciences et technologies", ar: 'قسم الإعلام الآلي · كلية العلوم والتكنولوجيا' },
+  'Votre parcours.': { en: 'Your journey.', fr: 'Votre parcours.', ar: 'مسارك الدراسي.' },
+  'Votre réussite.': { en: 'Your success.', fr: 'Votre réussite.', ar: 'نجاحك.' },
+  'Votre parcours. Votre réussite.': { en: 'Your journey. Your success.', fr: 'Votre parcours. Votre réussite.', ar: 'مسارك الدراسي. نجاحك.' },
+  'Cours, annales et vidéos pour accompagner les étudiants en informatique dans leur préparation aux examens et concours.': { en: 'Courses, past papers and videos to help computer science students prepare for exams and competitions.', fr: 'Cours, annales et vidéos pour accompagner les étudiants en informatique dans leur préparation aux examens et concours.', ar: 'دروس وامتحانات سابقة وفيديوهات لمساعدة طلبة الإعلام الآلي على التحضير للامتحانات والمسابقات.' },
+  'Choisir mon parcours': { en: 'Choose my program', fr: 'Choisir mon parcours', ar: 'اختر مساري' },
+  'Types de ressources disponibles': { en: 'Available resource types', fr: 'Types de ressources disponibles', ar: 'أنواع الموارد المتاحة' },
+  'La bonne ressource': { en: 'The right resource', fr: 'La bonne ressource', ar: 'المورد المناسب' },
+  'au bon niveau.': { en: 'for your level.', fr: 'au bon niveau.', ar: 'للمستوى المناسب.' },
+  "Formations en informatique": { en: 'Computer science programs', fr: 'Formations en informatique', ar: 'مسارات الإعلام الآلي' },
+  'Choisir un parcours': { en: 'Choose a program', fr: 'Choisir un parcours', ar: 'اختر مساراً' },
+  'Les ressources sont consultables sans compte.': { en: 'Resources are available without an account.', fr: 'Les ressources sont consultables sans compte.', ar: 'الموارد متاحة دون حساب.' },
+  'ressource consultable sans compte.': { en: 'resource available without an account.', fr: 'ressource consultable sans compte.', ar: 'مورد متاح دون حساب.' },
+  'ressources consultables sans compte.': { en: 'resources available without an account.', fr: 'ressources consultables sans compte.', ar: 'موارد متاحة دون حساب.' },
+  'Licence 1 · Semestres 1 et 2': { en: 'Bachelor 1 · Semesters 1 and 2', fr: 'Licence 1 · Semestres 1 et 2', ar: 'السنة 1 · السداسيان 1 و2' },
+  'Tronc commun Mathématiques + Informatique': { en: 'Common core: Mathematics + Computer Science', fr: 'Tronc commun Mathématiques + Informatique', ar: 'جذع مشترك: رياضيات وإعلام آلي' },
+  'Licence 2 · Semestres 1 et 2': { en: 'Bachelor 2 · Semesters 1 and 2', fr: 'Licence 2 · Semestres 1 et 2', ar: 'السنة 2 · السداسيان 1 و2' },
+  'Licence 3 · Semestres 1 et 2': { en: 'Bachelor 3 · Semesters 1 and 2', fr: 'Licence 3 · Semestres 1 et 2', ar: 'السنة 3 · السداسيان 1 و2' },
+  'Systèmes informatiques': { en: 'Computer Systems', fr: 'Systèmes informatiques', ar: 'أنظمة المعلوماتية' },
+  'Master 1 · Semestres 1 et 2': { en: 'Master 1 · Semesters 1 and 2', fr: 'Master 1 · Semestres 1 et 2', ar: 'ماستر 1 · السداسيان 1 و2' },
+  'Master 2 · Semestres 1 et 2': { en: 'Master 2 · Semesters 1 and 2', fr: 'Master 2 · Semestres 1 et 2', ar: 'ماستر 2 · السداسيان 1 و2' },
+  'Intelligence artificielle (IA)': { en: 'Artificial Intelligence (AI)', fr: 'Intelligence artificielle (IA)', ar: 'الذكاء الاصطناعي' },
+  'Parcourir par format': { en: 'Browse by format', fr: 'Parcourir par format', ar: 'تصفح حسب النوع' },
+  'Bibliothèque': { en: 'Library', fr: 'Bibliothèque', ar: 'المكتبة' },
+  'Cours et supports de révision': { en: 'Courses and revision materials', fr: 'Cours et supports de révision', ar: 'الدروس ومواد المراجعة' },
+  "Sujets pour s'entraîner": { en: 'Practice with past papers', fr: "Sujets pour s'entraîner", ar: 'مواضيع للتدرب' },
+  'Explications et cours filmés': { en: 'Explanations and recorded lessons', fr: 'Explications et cours filmés', ar: 'شروحات ودروس مسجلة' },
+  'À consulter': { en: 'Explore', fr: 'À consulter', ar: 'للاطلاع' },
+  'Ressources disponibles': { en: 'Available resources', fr: 'Ressources disponibles', ar: 'الموارد المتاحة' },
+  'Voir les matières': { en: 'Browse courses', fr: 'Voir les matières', ar: 'تصفح المواد' },
+  'Vous préparez un concours ? Consultez les annales et les ressources de votre parcours pour organiser vos révisions.': { en: 'Preparing for an entrance competition? Use past papers and program resources to plan your revision.', fr: 'Vous préparez un concours ? Consultez les annales et les ressources de votre parcours pour organiser vos révisions.', ar: 'تستعد لمسابقة؟ تصفح الامتحانات السابقة وموارد مسارك لتنظيم مراجعتك.' },
+  'Voir les annales': { en: 'Browse past papers', fr: 'Voir les annales', ar: 'تصفح الامتحانات السابقة' },
+  '←': { en: '←', fr: '←', ar: '←' },
+  'Accueil': { en: 'Home', fr: 'Accueil', ar: 'الرئيسية' },
+  'Cours': { en: 'Course', fr: 'Cours', ar: 'درس' },
+  'Matière': { en: 'Course', fr: 'Matière', ar: 'مادة' },
+  'Annale': { en: 'Past paper', fr: 'Annale', ar: 'امتحان سابق' },
+  'Ressource': { en: 'Resource', fr: 'Ressource', ar: 'مورد' },
+  'Parcours non précisé': { en: 'Program not specified', fr: 'Parcours non précisé', ar: 'المسار غير محدد' },
+  'Semestre 1': { en: 'Semester 1', fr: 'Semestre 1', ar: 'السداسي الأول' },
+  'Semestre 2': { en: 'Semester 2', fr: 'Semestre 2', ar: 'السداسي الثاني' },
+  'Semestre non précisé': { en: 'Semester not specified', fr: 'Semestre non précisé', ar: 'السداسي غير محدد' },
+  'Ouvrir le PDF': { en: 'Open PDF', fr: 'Ouvrir le PDF', ar: 'فتح ملف PDF' },
+  'Télécharger la vidéo': { en: 'Download video', fr: 'Télécharger la vidéo', ar: 'تنزيل الفيديو' },
+  'Télécharger le document': { en: 'Download document', fr: 'Télécharger le document', ar: 'تنزيل المستند' },
+  'Cette rubrique sera bientôt enrichie.': { en: 'This section will be updated soon.', fr: 'Cette rubrique sera bientôt enrichie.', ar: 'سيتم إثراء هذا القسم قريباً.' },
+  'Aucun résultat pour cette recherche.': { en: 'No results for this search.', fr: 'Aucun résultat pour cette recherche.', ar: 'لا توجد نتائج لهذا البحث.' },
+  'Les nouvelles ressources apparaîtront ici dès leur publication.': { en: 'New resources will appear here when published.', fr: 'Les nouvelles ressources apparaîtront ici dès leur publication.', ar: 'ستظهر الموارد الجديدة هنا عند نشرها.' },
+  'Accueil': { en: 'Home', fr: 'Accueil', ar: 'الرئيسية' },
+  'Bibliothèque · Cours': { en: 'Library · Courses', fr: 'Bibliothèque · Cours', ar: 'المكتبة · الدروس' },
+  'Sujets et documents pour vous entraîner aux examens et concours.': { en: 'Past papers and documents to practice for exams and competitions.', fr: 'Sujets et documents pour vous entraîner aux examens et concours.', ar: 'مواضيع ووثائق للتدرب للامتحانات والمسابقات.' },
+  'Retrouvez les cours filmés et les explications en format MP4.': { en: 'Find recorded lessons and explanations in MP4 format.', fr: 'Retrouvez les cours filmés et les explications en format MP4.', ar: 'اكتشف الدروس المسجلة والشروحات بصيغة MP4.' },
+  'Cours et supports de révision classés par niveau et spécialité.': { en: 'Courses and revision materials organized by level and program.', fr: 'Cours et supports de révision classés par niveau et spécialité.', ar: 'دروس ومواد مراجعة مرتبة حسب المستوى والتخصص.' },
+  'Rechercher dans les matières': { en: 'Search courses', fr: 'Rechercher dans les matières', ar: 'ابحث في المواد' },
+  'Rechercher dans les annales': { en: 'Search past papers', fr: 'Rechercher dans les annales', ar: 'ابحث في الامتحانات السابقة' },
+  'Rechercher dans les vidéos': { en: 'Search videos', fr: 'Rechercher dans les vidéos', ar: 'ابحث في الفيديوهات' },
+  'Rechercher un cours…': { en: 'Search for a course…', fr: 'Rechercher un cours…', ar: 'ابحث عن درس…' },
+  'Rechercher un sujet…': { en: 'Search for a paper…', fr: 'Rechercher un sujet…', ar: 'ابحث عن موضوع…' },
+  'Rechercher une vidéo…': { en: 'Search for a video…', fr: 'Rechercher une vidéo…', ar: 'ابحث عن فيديو…' },
+  'Filtrer par parcours': { en: 'Filter by program', fr: 'Filtrer par parcours', ar: 'تصفية حسب المسار' },
+  'Tous les parcours': { en: 'All programs', fr: 'Tous les parcours', ar: 'كل المسارات' },
+  'L1 · Tronc commun Mathématiques + Informatique': { en: 'Year 1 · Mathematics + Computer Science common core', fr: 'L1 · Tronc commun Mathématiques + Informatique', ar: 'السنة 1 · جذع مشترك رياضيات وإعلام آلي' },
+  'L2 · Systèmes informatiques': { en: 'Year 2 · Computer Systems', fr: 'L2 · Systèmes informatiques', ar: 'السنة 2 · أنظمة المعلوماتية' },
+  'L3 · Systèmes informatiques': { en: 'Year 3 · Computer Systems', fr: 'L3 · Systèmes informatiques', ar: 'السنة 3 · أنظمة المعلوماتية' },
+  'M1 · Intelligence artificielle': { en: 'Master 1 · Artificial Intelligence', fr: 'M1 · Intelligence artificielle', ar: 'ماستر 1 · الذكاء الاصطناعي' },
+  'M2 · Intelligence artificielle': { en: 'Master 2 · Artificial Intelligence', fr: 'M2 · Intelligence artificielle', ar: 'ماستر 2 · الذكاء الاصطناعي' },
+  'Filtrer par semestre': { en: 'Filter by semester', fr: 'Filtrer par semestre', ar: 'تصفية حسب السداسي' },
+  'Tous les semestres': { en: 'All semesters', fr: 'Tous les semestres', ar: 'كل الفصول' },
+  'ressource': { en: 'resource', fr: 'ressource', ar: 'مورد' },
+  'ressources': { en: 'resources', fr: 'ressources', ar: 'موارد' },
+  'Matière': { en: 'Course', fr: 'Matière', ar: 'مادة' },
+  'Annale': { en: 'Past paper', fr: 'Annale', ar: 'امتحان سابق' },
+  'Vidéo': { en: 'Video', fr: 'Vidéo', ar: 'فيديو' },
+  'FICHIER': { en: 'FILE', fr: 'FICHIER', ar: 'ملف' },
+  'WORD': { en: 'WORD', fr: 'WORD', ar: 'وورد' },
+  'Bienvenue': { en: 'Welcome', fr: 'Bienvenue', ar: 'مرحباً' },
+  'La bibliothèque,': { en: 'The library,', fr: 'La bibliothèque,', ar: 'المكتبة،' },
+  'bien organisée.': { en: 'well organized.', fr: 'bien organisée.', ar: 'منظمة جيداً.' },
+  'Connectez-vous pour gérer les cours, travaux dirigés, travaux pratiques et examens.': { en: 'Sign in to manage courses, tutorials, practical work and exams.', fr: 'Connectez-vous pour gérer les cours, travaux dirigés, travaux pratiques et examens.', ar: 'سجل الدخول لإدارة الدروس والأعمال الموجهة والتطبيقية والامتحانات.' },
+  'Votre assistant de bibliothèque': { en: 'Your library assistant', fr: 'Votre assistant de bibliothèque', ar: 'مساعد المكتبة الخاص بك' },
+  'ACCÈS ADMINISTRATEUR': { en: 'ADMIN ACCESS', fr: 'ACCÈS ADMINISTRATEUR', ar: 'دخول الإدارة' },
+  'Entrez vos identifiants pour continuer.': { en: 'Enter your credentials to continue.', fr: 'Entrez vos identifiants pour continuer.', ar: 'أدخل بيانات الدخول للمتابعة.' },
+  "Nom d'utilisateur": { en: 'Username', fr: "Nom d'utilisateur", ar: 'اسم المستخدم' },
+  'Mot de passe': { en: 'Password', fr: 'Mot de passe', ar: 'كلمة المرور' },
+  "Votre nom d'utilisateur": { en: 'Your username', fr: "Votre nom d'utilisateur", ar: 'اسم المستخدم' },
+  'Votre mot de passe': { en: 'Your password', fr: 'Votre mot de passe', ar: 'كلمة المرور' },
+  'Afficher le mot de passe': { en: 'Show password', fr: 'Afficher le mot de passe', ar: 'إظهار كلمة المرور' },
+  'Masquer le mot de passe': { en: 'Hide password', fr: 'Masquer le mot de passe', ar: 'إخفاء كلمة المرور' },
+  'Se connecter': { en: 'Sign in', fr: 'Se connecter', ar: 'تسجيل الدخول' },
+  'Vérification…': { en: 'Checking…', fr: 'Vérification…', ar: 'جارٍ التحقق…' },
+  'Connexion locale sécurisée': { en: 'Secure local connection', fr: 'Connexion locale sécurisée', ar: 'اتصال محلي آمن' },
+  'Espace de gestion': { en: 'Management area', fr: 'Espace de gestion', ar: 'فضاء الإدارة' },
+  'Connexion admin | Université de Relizane': { en: 'Admin sign-in | Relizane University', fr: 'Connexion admin | Université de Relizane', ar: 'دخول الإدارة | جامعة غليزان' },
+  'Matières | Université de Relizane': { en: 'Courses | Relizane University', fr: 'Matières | Université de Relizane', ar: 'المواد | جامعة غليزان' },
+  'Annales | Université de Relizane': { en: 'Past papers | Relizane University', fr: 'Annales | Université de Relizane', ar: 'الامتحانات السابقة | جامعة غليزان' },
+  'Vidéos | Université de Relizane': { en: 'Videos | Relizane University', fr: 'Vidéos | Université de Relizane', ar: 'الفيديوهات | جامعة غليزان' },
+  'Préparation universitaire | Université de Relizane': { en: 'University preparation | Relizane University', fr: 'Préparation universitaire | Université de Relizane', ar: 'التحضير الجامعي | جامعة غليزان' },
+  'Administration | Université de Relizane': { en: 'Administration | Relizane University', fr: 'Administration | Université de Relizane', ar: 'الإدارة | جامعة غليزان' },
+  'Administration des ressources': { en: 'Resource administration', fr: 'Administration des ressources', ar: 'إدارة الموارد' },
+  'Espace séparé · Gestion du catalogue': { en: 'Admin area · Catalogue management', fr: 'Espace séparé · Gestion du catalogue', ar: 'فضاء الإدارة · إدارة الفهرس' },
+  'Administration · Université de Relizane': { en: 'Administration · Relizane University', fr: 'Administration · Université de Relizane', ar: 'الإدارة · جامعة غليزان' },
+  'Tableau de bord': { en: 'Dashboard', fr: 'Tableau de bord', ar: 'لوحة التحكم' },
+  'Suivez la bibliothèque et gérez les ressources de formation.': { en: 'Monitor the library and manage learning resources.', fr: 'Suivez la bibliothèque et gérez les ressources de formation.', ar: 'تابع المكتبة وأدر موارد التعلم.' },
+  'Ajouter une ressource': { en: 'Add a resource', fr: 'Ajouter une ressource', ar: 'إضافة مورد' },
+  'En un coup d’œil': { en: 'At a glance', fr: 'En un coup d’œil', ar: 'نظرة عامة' },
+  'Vue d’ensemble': { en: 'Overview', fr: 'Vue d’ensemble', ar: 'نظرة عامة' },
+  'Total ressources': { en: 'Total resources', fr: 'Total ressources', ar: 'إجمالي الموارد' },
+  'dans la bibliothèque': { en: 'in the library', fr: 'dans la bibliothèque', ar: 'في المكتبة' },
+  'Annales': { en: 'Past papers', fr: 'Annales', ar: 'الامتحانات السابقة' },
+  'sujets d’examen': { en: 'exam papers', fr: 'sujets d’examen', ar: 'مواضيع الامتحانات' },
+  'cours et supports': { en: 'courses and materials', fr: 'cours et supports', ar: 'دروس وموارد' },
+  'cours filmés': { en: 'recorded lessons', fr: 'cours filmés', ar: 'دروس مسجلة' },
+  'Ressources par parcours': { en: 'Resources by program', fr: 'Ressources par parcours', ar: 'الموارد حسب المسار' },
+  'Ressources par semestre': { en: 'Resources by semester', fr: 'Ressources par semestre', ar: 'الموارد حسب السداسي' },
+  'Non précisé': { en: 'Not specified', fr: 'Non précisé', ar: 'غير محدد' },
+  'Catalogue': { en: 'Catalogue', fr: 'Catalogue', ar: 'الفهرس' },
+  'Ressources publiées': { en: 'Published resources', fr: 'Ressources publiées', ar: 'الموارد المنشورة' },
+  '↻ Actualiser': { en: '↻ Refresh', fr: '↻ Actualiser', ar: '↻ تحديث' },
+  'Rechercher une ressource': { en: 'Search resources', fr: 'Rechercher une ressource', ar: 'ابحث عن مورد' },
+  'Titre, description ou fichier…': { en: 'Title, description or file…', fr: 'Titre, description ou fichier…', ar: 'العنوان أو الوصف أو الملف…' },
+  'Filtrer par rubrique': { en: 'Filter by category', fr: 'Filtrer par rubrique', ar: 'تصفية حسب القسم' },
+  'Toutes les rubriques': { en: 'All categories', fr: 'Toutes les rubriques', ar: 'كل الأقسام' },
+  'Filtrer par type pédagogique': { en: 'Filter by resource type', fr: 'Filtrer par type pédagogique', ar: 'تصفية حسب نوع المورد' },
+  'Tous les types': { en: 'All types', fr: 'Tous les types', ar: 'كل الأنواع' },
+  'Filtrer par parcours': { en: 'Filter by program', fr: 'Filtrer par parcours', ar: 'تصفية حسب المسار' },
+  'Tous les parcours': { en: 'All programs', fr: 'Tous les parcours', ar: 'كل المسارات' },
+  'Filtrer par semestre': { en: 'Filter by semester', fr: 'Filtrer par semestre', ar: 'تصفية حسب السداسي' },
+  'Tous les semestres': { en: 'All semesters', fr: 'Tous les semestres', ar: 'كل الفصول' },
+  'Ressources enregistrées pour le moment.': { en: 'No resources have been saved yet.', fr: 'Ressources enregistrées pour le moment.', ar: 'لا توجد موارد محفوظة حالياً.' },
+  'Aucune ressource ne correspond à ces filtres.': { en: 'No resources match these filters.', fr: 'Aucune ressource ne correspond à ces filtres.', ar: 'لا توجد موارد تطابق عوامل التصفية.' },
+  'Gestion de la bibliothèque': { en: 'Library management', fr: 'Gestion de la bibliothèque', ar: 'إدارة المكتبة' },
+  'Ajoutez un document ou une vidéo et associez-le à sa rubrique et à son parcours.': { en: 'Add a document or video and assign its category and program.', fr: 'Ajoutez un document ou une vidéo et associez-le à sa rubrique et à son parcours.', ar: 'أضف مستنداً أو فيديو واربطه بقسمه ومساره.' },
+  'Informations du fichier': { en: 'File information', fr: 'Informations du fichier', ar: 'معلومات الملف' },
+  'Les fichiers acceptés sont PDF, Word et MP4.': { en: 'Accepted formats: PDF, Word and MP4.', fr: 'Les fichiers acceptés sont PDF, Word et MP4.', ar: 'الصيغ المقبولة: PDF وWord وMP4.' },
+  'Titre affiché': { en: 'Display title', fr: 'Titre affiché', ar: 'العنوان المعروض' },
+  'Ex. Analyse numérique — chapitre 1': { en: 'e.g. Numerical analysis — chapter 1', fr: 'Ex. Analyse numérique — chapitre 1', ar: 'مثال: التحليل العددي — الفصل 1' },
+  'Rubrique': { en: 'Category', fr: 'Rubrique', ar: 'القسم' },
+  'Type de ressource': { en: 'Resource type', fr: 'Type de ressource', ar: 'نوع المورد' },
+  'Niveau ou spécialité': { en: 'Level or program', fr: 'Niveau ou spécialité', ar: 'المستوى أو التخصص' },
+  'Description': { en: 'Description', fr: 'Description', ar: 'الوصف' },
+  '(facultatif)': { en: '(optional)', fr: '(facultatif)', ar: '(اختياري)' },
+  'Matière, année ou quelques précisions': { en: 'Subject, year or a few details', fr: 'Matière, année ou quelques précisions', ar: 'المادة أو السنة أو بعض التفاصيل' },
+  'Choisir le fichier': { en: 'Choose file', fr: 'Choisir le fichier', ar: 'اختر الملف' },
+  'Le fichier est envoyé uniquement au serveur lancé sur cet ordinateur.': { en: 'The file is sent only to the server running on this computer.', fr: 'Le fichier est envoyé uniquement au serveur lancé sur cet ordinateur.', ar: 'يُرسل الملف فقط إلى الخادم المشغل على هذا الحاسوب.' },
+  'Enregistrer la ressource': { en: 'Save resource', fr: 'Enregistrer la ressource', ar: 'حفظ المورد' },
+  'À savoir': { en: 'Please note', fr: 'À savoir', ar: 'ملاحظة' },
+  'Outil local, sans base': { en: 'Local tool, no database', fr: 'Outil local, sans base', ar: 'أداة محلية دون قاعدة بيانات' },
+  "Le petit serveur tourne uniquement sur votre ordinateur. Il range le fichier et met le catalogue à jour automatiquement ; aucune base de données n'est utilisée.": { en: 'The small server runs only on your computer. It stores the file and updates the catalogue automatically; no database is used.', fr: "Le petit serveur tourne uniquement sur votre ordinateur. Il range le fichier et met le catalogue à jour automatiquement ; aucune base de données n'est utilisée.", ar: 'يعمل الخادم المحلي على حاسوبك فقط. يحفظ الملف ويحدث الفهرس تلقائياً دون استخدام قاعدة بيانات.' },
+  'Ouvrez cette page à l’adresse locale affichée dans le terminal.': { en: 'Open this page at the local address shown in the terminal.', fr: 'Ouvrez cette page à l’adresse locale affichée dans le terminal.', ar: 'افتح هذه الصفحة على العنوان المحلي الظاهر في الطرفية.' },
+  "Après les ajouts, publiez les fichiers modifiés sur l'hébergement du site pour les rendre visibles aux visiteurs.": { en: 'After adding resources, publish the updated files to your website hosting so visitors can see them.', fr: "Après les ajouts, publiez les fichiers modifiés sur l'hébergement du site pour les rendre visibles aux visiteurs.", ar: 'بعد الإضافة، انشر الملفات المحدثة على استضافة الموقع لتظهر للزوار.' },
+  'Serveur local connecté': { en: 'Local server connected', fr: 'Serveur local connecté', ar: 'الخادم المحلي متصل' },
+  'Catalogue actualisé.': { en: 'Catalogue refreshed.', fr: 'Catalogue actualisé.', ar: 'تم تحديث الفهرس.' },
+  'Ouvrir ↗': { en: 'Open ↗', fr: 'Ouvrir ↗', ar: 'فتح ↗' },
+  'Supprimer': { en: 'Delete', fr: 'Supprimer', ar: 'حذف' },
+  'Déconnexion': { en: 'Sign out', fr: 'Déconnexion', ar: 'تسجيل الخروج' },
+  'Retour à l’espace visiteurs': { en: 'Back to visitor area', fr: 'Retour à l’espace visiteurs', ar: 'العودة إلى فضاء الزوار' },
+  'Bienvenue à l’Université de Relizane': { en: 'Welcome to Relizane University', fr: 'Bienvenue à l’Université de Relizane', ar: 'مرحباً بكم في جامعة غليزان' },
+  'Découvrez les ressources du Département d’informatique pour préparer vos cours, examens et semestres.': { en: 'Explore the Computer Science Department resources to prepare for your courses, exams and semesters.', fr: 'Découvrez les ressources du Département d’informatique pour préparer vos cours, examens et semestres.', ar: 'اكتشفوا موارد قسم الإعلام الآلي للتحضير للدروس والامتحانات والفصول الدراسية.' },
+  'Assistant de bibliothèque': { en: 'Library assistant', fr: 'Assistant de bibliothèque', ar: 'مساعد المكتبة' },
+  'Écouter le message': { en: 'Listen to welcome', fr: 'Écouter le message', ar: 'استمع إلى الترحيب' },
+  'Arrêter la lecture': { en: 'Stop speaking', fr: 'Arrêter la lecture', ar: 'إيقاف القراءة' },
+  'La synthèse vocale n’est pas disponible dans ce navigateur.': { en: 'Speech is not available in this browser.', fr: 'La synthèse vocale n’est pas disponible dans ce navigateur.', ar: 'القراءة الصوتية غير متاحة في هذا المتصفح.' },
+  'Ouvrir': { en: 'Open', fr: 'Ouvrir', ar: 'فتح' },
+  'Cette action est définitive.': { en: 'This action cannot be undone.', fr: 'Cette action est définitive.', ar: 'لا يمكن التراجع عن هذا الإجراء.' },
+  'Ressource supprimée :': { en: 'Resource deleted:', fr: 'Ressource supprimée :', ar: 'تم حذف المورد:' },
+  'Lancez le serveur local pour activer les ajouts.': { en: 'Start the local server to enable uploads.', fr: 'Lancez le serveur local pour activer les ajouts.', ar: 'شغّل الخادم المحلي لتفعيل الإضافة.' },
+  'Lancez « node admin-server.js » dans le dossier du site.': { en: 'Run “node admin-server.js” in the site folder.', fr: 'Lancez « node admin-server.js » dans le dossier du site.', ar: 'شغّل “node admin-server.js” من مجلد الموقع.' },
+  'Connectez-vous au serveur local avant d’ajouter une ressource.': { en: 'Connect to the local server before adding a resource.', fr: 'Connectez-vous au serveur local avant d’ajouter une ressource.', ar: 'اتصل بالخادم المحلي قبل إضافة مورد.' },
+  'Choisissez un fichier avant de continuer.': { en: 'Choose a file before continuing.', fr: 'Choisissez un fichier avant de continuer.', ar: 'اختر ملفاً للمتابعة.' },
+  'Format non accepté. Choisissez un fichier PDF, DOC, DOCX ou MP4.': { en: 'Unsupported format. Choose a PDF, DOC, DOCX or MP4 file.', fr: 'Format non accepté. Choisissez un fichier PDF, DOC, DOCX ou MP4.', ar: 'صيغة غير مدعومة. اختر ملف PDF أو DOC أو DOCX أو MP4.' },
+  'Ce nom de fichier existe déjà dans cette rubrique. Renommez le fichier ou retirez l’entrée existante.': { en: 'A file with this name already exists in this category. Rename it or remove the existing entry.', fr: 'Ce nom de fichier existe déjà dans cette rubrique. Renommez le fichier ou retirez l’entrée existante.', ar: 'يوجد ملف بهذا الاسم في هذا القسم. غيّر الاسم أو احذف الإدخال الحالي.' },
+  'Enregistrement du fichier…': { en: 'Saving file…', fr: 'Enregistrement du fichier…', ar: 'جارٍ حفظ الملف…' },
+  'Ressource enregistrée dans': { en: 'Resource saved to', fr: 'Ressource enregistrée dans', ar: 'تم حفظ المورد في' },
+  'Impossible de charger le catalogue local.': { en: 'Unable to load the local catalogue.', fr: 'Impossible de charger le catalogue local.', ar: 'تعذر تحميل الفهرس المحلي.' },
+  'Le catalogue reçu est invalide.': { en: 'The received catalogue is invalid.', fr: 'Le catalogue reçu est invalide.', ar: 'الفهرس المستلم غير صالح.' },
+  'Aucune ressource enregistrée pour le moment.': { en: 'No resources have been saved yet.', fr: 'Aucune ressource enregistrée pour le moment.', ar: 'لا توجد موارد محفوظة حالياً.' },
+  'ressource': { en: 'resource', fr: 'ressource', ar: 'مورد' },
+  'ressources': { en: 'resources', fr: 'ressources', ar: 'موارد' },
+  'Connexion impossible. Vérifiez vos identifiants.': { en: 'Sign-in failed. Check your credentials.', fr: 'Connexion impossible. Vérifiez vos identifiants.', ar: 'تعذر تسجيل الدخول. تحقق من بياناتك.' },
+  'Identifiant ou mot de passe incorrect.': { en: 'Incorrect username or password.', fr: 'Identifiant ou mot de passe incorrect.', ar: 'اسم المستخدم أو كلمة المرور غير صحيحة.' },
+  'Origine de connexion refusée.': { en: 'Sign-in origin rejected.', fr: 'Origine de connexion refusée.', ar: 'تم رفض مصدر تسجيل الدخول.' },
+  'Trop de tentatives. Réessayez dans 15 minutes.': { en: 'Too many attempts. Try again in 15 minutes.', fr: 'Trop de tentatives. Réessayez dans 15 minutes.', ar: 'محاولات كثيرة. أعد المحاولة بعد 15 دقيقة.' },
+  'Outil local, sans base': { en: 'Local tool, no database', fr: 'Outil local, sans base', ar: 'أداة محلية دون قاعدة بيانات' },
+  'Bienvenue à l’Université de Relizane. Visiteurs, étudiantes et étudiants, nous sommes heureux de vous accueillir. Explorez les cours, travaux dirigés, travaux pratiques, examens et vidéos du Département d’informatique. Choisissez votre niveau, votre spécialité et votre semestre pour commencer.': { en: 'Welcome to Relizane University. Visitors, students, and guests, we are delighted to welcome you. Explore courses, tutorials, practical work, exams, and videos from the Department of Computer Science. Choose your level, program, and semester to get started.', fr: 'Bienvenue à l’Université de Relizane. Visiteurs, étudiantes et étudiants, nous sommes heureux de vous accueillir. Explorez les cours, travaux dirigés, travaux pratiques, examens et vidéos du Département d’informatique. Choisissez votre niveau, votre spécialité et votre semestre pour commencer.', ar: 'مرحباً بزوار جامعة غليزان وطلبتها. يسعدنا استقبالكم. اكتشفوا الدروس والأعمال الموجهة والتطبيقية والامتحانات والفيديوهات الخاصة بقسم الإعلام الآلي. اختاروا مستواكم وتخصصكم والسداسي للبدء.' }
+};
+
+let currentLanguage = 'en';
+
+function canonicalPhrase(value) {
+  const text = value.trim();
+  if (Object.hasOwn(translations, text)) {
+    return text;
+  }
+  for (const [source, variants] of Object.entries(translations)) {
+    if (Object.values(variants).includes(text)) {
+      return source;
+    }
+  }
+  return null;
+}
+
+function t(value) {
+  const key = canonicalPhrase(value);
+  return key ? translations[key][currentLanguage] || translations[key].en : value;
+}
+
+function translatePage() {
+  document.documentElement.lang = currentLanguage === 'ar' ? 'ar' : currentLanguage;
+  document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+  document.body.classList.toggle('is-arabic', currentLanguage === 'ar');
+
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (!node.nodeValue.trim() || node.parentElement.closest('script,style,textarea,[contenteditable="true"],.resource-card h3,.resource-description,.dashboard-resource-heading strong,.dashboard-resource-description')) {
+      continue;
+    }
+    const leading = node.nodeValue.match(/^\s*/)[0];
+    const trailing = node.nodeValue.match(/\s*$/)[0];
+    const translated = t(node.nodeValue.trim());
+    if (translated !== node.nodeValue.trim()) {
+      node.nodeValue = `${leading}${translated}${trailing}`;
+    }
+  }
+
+  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach((element) => {
+    ['placeholder', 'aria-label', 'title'].forEach((attribute) => {
+      if (element.hasAttribute(attribute)) {
+        element.setAttribute(attribute, t(element.getAttribute(attribute)));
+      }
+    });
+  });
+
+  const titleKey = canonicalPhrase(document.title);
+  if (titleKey) {
+    document.title = t(titleKey);
+  }
+}
+
+function addLanguagePicker() {
+  const header = document.querySelector('.site-header, .admin-topbar, .login-header');
+  if (!header || header.querySelector('.language-picker')) {
+    return;
+  }
+
+  const wrapper = document.createElement('label');
+  wrapper.className = 'language-picker';
+  wrapper.innerHTML = '<span class="sr-only">Select language</span><select aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select>';
+  const holder = header.querySelector('.main-nav, .partner-logos, .admin-partners');
+  if (holder) {
+    holder.append(wrapper);
+  } else {
+    header.append(wrapper);
+  }
+
+  const select = wrapper.querySelector('select');
+  select.value = currentLanguage;
+  select.addEventListener('change', () => {
+    currentLanguage = select.value;
+    try { localStorage.setItem('relizane-language', currentLanguage); } catch {}
+    document.querySelectorAll('.language-picker select').forEach((picker) => { picker.value = currentLanguage; });
+    translatePage();
+    window.dispatchEvent(new CustomEvent('site-language-change', { detail: { language: currentLanguage } }));
+  });
+}
+
+function initializeWelcomeSpeech() {
+  const button = document.querySelector('#welcome-speak');
+  if (!button) {
+    return;
+  }
+
+  let speaking = false;
+  button.addEventListener('click', () => {
+    const status = document.querySelector('#welcome-status');
+    const robot = document.querySelector('.welcome-bot');
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      return;
+    }
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+      status.textContent = t('La synthèse vocale n’est pas disponible dans ce navigateur.');
+      return;
+    }
+
+    const message = t('Bienvenue à l’Université de Relizane. Visiteurs, étudiantes et étudiants, nous sommes heureux de vous accueillir. Explorez les cours, travaux dirigés, travaux pratiques, examens et vidéos du Département d’informatique. Choisissez votre niveau, votre spécialité et votre semestre pour commencer.');
+    const utterance = new SpeechSynthesisUtterance(message);
+    utterance.lang = languageLocales[currentLanguage];
+    const voices = window.speechSynthesis.getVoices();
+    utterance.voice = voices.find((voice) => voice.lang.toLowerCase().startsWith(currentLanguage)) || null;
+    speaking = true;
+    button.querySelector('span:last-child').textContent = t('Arrêter la lecture');
+    robot?.classList.add('is-speaking');
+    status.textContent = t('Bienvenue à l’Université de Relizane');
+    utterance.onend = utterance.onerror = () => {
+      speaking = false;
+      robot?.classList.remove('is-speaking');
+      button.querySelector('span:last-child').textContent = t('Écouter le message');
+    };
+    window.speechSynthesis.speak(utterance);
+  });
+}
+
+try {
+  const savedLanguage = localStorage.getItem('relizane-language');
+  if (['en', 'fr', 'ar'].includes(savedLanguage)) {
+    currentLanguage = savedLanguage;
+  }
+} catch {}
+
+window.t = t;
+addLanguagePicker();
+translatePage();
+initializeWelcomeSpeech();
+
+const languageObserver = new MutationObserver((mutations) => {
+  if (mutations.some((mutation) => mutation.type === 'childList' && mutation.addedNodes.length)) {
+    translatePage();
+  }
+});
+languageObserver.observe(document.body, { childList: true, subtree: true, characterData: true });

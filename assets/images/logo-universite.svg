@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160" role="img" aria-labelledby="title">
+  <title id="title">Université de Relizane</title>
+  <rect width="140" height="160" fill="#fff"/>
+  <g fill="none" stroke="#b79a5a" stroke-width="3" stroke-linecap="round">
+    <path d="M22 85C12 61 24 31 52 15M118 85c10-24-2-54-30-70"/>
+    <path d="M23 70 13 61m15-3-10-12m17-1-8-13m18 3-3-14m-9 68-14-2m83-17 10-9M95 46l8-13M86 34l3-14m8 69 14-2"/>
+  </g>
+  <path d="M50 29h40v56L70 111 50 85z" fill="#fff" stroke="#12634f" stroke-width="5"/>
+  <path d="M61 38h18v44L70 94l-9-12z" fill="#f7f3e7" stroke="#12634f" stroke-width="2"/>
+  <path d="M70 42v38m-7-21h14m-7-8 7 8-7 8-7-8z" fill="none" stroke="#b79a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 91 19 118l50-9 52 9-25-27" fill="#f4ead1" stroke="#b79a5a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M24 121q46 18 92 0" fill="none" stroke="#12634f" stroke-width="5"/>
+  <text x="70" y="139" fill="#151515" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">جامعة غليزان</text>
+  <text x="70" y="153" fill="#746443" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1" text-anchor="middle">RELIZANE UNIVERSITY</text>
+</svg>

@@ -1,0 +1,174 @@
+const categoryLabels = {
+  matieres: 'Matière',
+  annales: 'Annale',
+  videos: 'Vidéo'
+};
+
+const programLabels = {
+  'licence-1': 'L1 · Tronc commun Mathématiques + Informatique',
+  'licence-2': 'L2 · Systèmes informatiques',
+  'licence-3': 'L3 · Systèmes informatiques',
+  'master-1-ia': 'M1 · Intelligence artificielle',
+  'master-2-ia': 'M2 · Intelligence artificielle',
+};
+
+const semesterLabels = {
+  'semestre-1': 'Semestre 1',
+  'semestre-2': 'Semestre 2'
+};
+
+const resourceTypeLabels = {
+  cours: 'Cours',
+  td: 'TD',
+  tp: 'TP',
+  examen: 'Examen',
+  video: 'Vidéo'
+};
+
+const fileLabels = {
+  pdf: 'PDF',
+  doc: 'WORD',
+  docx: 'WORD',
+  mp4: 'MP4'
+};
+
+function getExtension(filename = '') {
+  return filename.split('.').pop().toLowerCase();
+}
+
+function getResourceType(resource) {
+  return resourceTypeLabels[resource.type]
+    || (resource.category === 'annales' ? 'Examen' : resource.category === 'videos' ? 'Vidéo' : 'Cours');
+}
+
+function createResourceCard(resource) {
+  const card = document.createElement('article');
+  card.className = 'resource-card';
+
+  const cardTop = document.createElement('div');
+  cardTop.className = 'resource-card-top';
+  const type = document.createElement('span');
+  type.className = 'file-type';
+  type.textContent = window.t(fileLabels[getExtension(resource.file)] || 'FICHIER');
+  const category = document.createElement('span');
+  category.className = 'resource-category';
+  const semesterLabel = semesterLabels[resource.semester] || 'Semestre non précisé';
+  category.textContent = `${window.t(categoryLabels[resource.category] || 'Ressource')} · ${window.t(getResourceType(resource))} · ${window.t(programLabels[resource.programme] || 'Parcours non précisé')} · ${window.t(semesterLabel)}`;
+  cardTop.append(type, category);
+
+  const title = document.createElement('h3');
+  title.textContent = resource.title;
+  card.append(cardTop, title);
+
+  if (resource.description) {
+    const description = document.createElement('p');
+    description.className = 'resource-description';
+    description.textContent = resource.description;
+    card.append(description);
+  }
+
+  if (getExtension(resource.file) === 'mp4') {
+    const video = document.createElement('video');
+    video.className = 'resource-video';
+    video.controls = true;
+    video.preload = 'metadata';
+    video.src = resource.href;
+    video.setAttribute('aria-label', resource.title);
+    card.append(video);
+  }
+
+  const link = document.createElement('a');
+  link.className = 'resource-link';
+  link.href = resource.href;
+  const extension = getExtension(resource.file);
+  if (extension === 'pdf') {
+    link.textContent = window.t('Ouvrir le PDF');
+    link.target = '_blank';
+    link.rel = 'noopener';
+  } else if (extension === 'mp4') {
+    link.textContent = window.t('Télécharger la vidéo');
+    link.setAttribute('download', '');
+  } else {
+    link.textContent = window.t('Télécharger le document');
+    link.setAttribute('download', '');
+  }
+  card.append(link);
+  return card;
+}
+
+document.querySelectorAll('[data-resource-list]').forEach((list) => {
+  const category = list.dataset.category;
+  const limit = Number(list.dataset.limit) || Infinity;
+  const search = document.querySelector('[data-search]');
+  const programFilter = document.querySelector('[data-program-filter]');
+  const semesterFilter = document.querySelector('[data-semester-filter]');
+  const count = document.querySelector('[data-result-count]');
+  const allResources = Array.isArray(window.CATALOGUE) ? window.CATALOGUE : [];
+
+  const requestedProgram = new URLSearchParams(window.location.search).get('programme');
+  const requestedSemester = new URLSearchParams(window.location.search).get('semestre');
+  if (programFilter && programLabels[requestedProgram]) {
+    programFilter.value = requestedProgram;
+  }
+  if (semesterFilter && semesterLabels[requestedSemester]) {
+    semesterFilter.value = requestedSemester;
+  }
+
+  function render() {
+    const query = search?.value.trim().toLocaleLowerCase('fr') || '';
+    const selectedProgram = programFilter?.value || '';
+    const selectedSemester = semesterFilter?.value || '';
+    const matches = allResources.filter((resource) => {
+      const inCategory = !category || resource.category === category;
+      const inProgram = !selectedProgram || resource.programme === selectedProgram;
+      const inSemester = !selectedSemester || resource.semester === selectedSemester;
+      const searchable = `${resource.title} ${resource.description || ''} ${window.t(programLabels[resource.programme] || '')} ${window.t(semesterLabels[resource.semester] || '')}`.toLocaleLowerCase(document.documentElement.lang);
+      return inCategory && inProgram && inSemester && searchable.includes(query);
+    });
+    const visible = matches.slice(0, limit);
+    list.replaceChildren();
+
+    if (visible.length) {
+      visible.forEach((resource) => list.append(createResourceCard(resource)));
+    } else {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      const title = document.createElement('h3');
+      title.textContent = window.t(query ? 'Aucun résultat pour cette recherche.' : 'Cette rubrique sera bientôt enrichie.');
+      const detail = document.createElement('p');
+      detail.textContent = window.t('Les nouvelles ressources apparaîtront ici dès leur publication.');
+      empty.append(title, detail);
+      list.append(empty);
+    }
+
+    if (count) {
+      const countText = document.documentElement.lang === 'ar'
+        ? `${matches.length} ${window.t('ressources')}`
+        : `${matches.length} ${window.t(matches.length === 1 ? 'ressource' : 'ressources')}`;
+      count.textContent = countText;
+    }
+    const total = document.querySelector('#resource-count');
+    if (total) {
+      const language = document.documentElement.lang;
+      total.textContent = language === 'en'
+        ? `${allResources.length} resource${allResources.length === 1 ? '' : 's'} available without an account.`
+        : language === 'ar'
+          ? `${allResources.length} مورد متاح دون حساب.`
+          : `${allResources.length} ressource${allResources.length === 1 ? '' : 's'} consultable${allResources.length === 1 ? '' : 's'} sans compte.`;
+    }
+  }
+
+  search?.addEventListener('input', render);
+  programFilter?.addEventListener('change', render);
+  semesterFilter?.addEventListener('change', render);
+  window.addEventListener('site-language-change', render);
+  render();
+});
+
+const menuToggle = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('.main-nav');
+menuToggle?.addEventListener('click', () => {
+  const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+  navigation?.classList.toggle('is-open', !isExpanded);
+});
